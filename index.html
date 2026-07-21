@@ -1,30 +1,40 @@
-<title>2048 Game</title>
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
-html, body { margin: 0; padding: 0; background: #000; min-height: 100%; }
+html, body { margin: 0; padding: 0; background: #000; min-height: 100%; font-family: system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 #app {
-  font-family: var(--font-sans);
   display: flex; flex-direction: column; align-items: center;
   padding: 2vmin 1vmin; gap: 1.2vmin;
-  background: #000; min-height: 100vh;
+  min-height: 100vh;
+  background: #000;
+  transition: background 0.6s ease;
+  cursor: pointer;
 }
-h1 { font-size: clamp(24px, 4vmin, 48px); font-weight: 500; color: #fff; letter-spacing: -1px; }
+h1 { font-size: clamp(24px, 4vmin, 48px); font-weight: 500; color: #fff; letter-spacing: -1px; transition: color 0.6s ease; }
 #header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: clamp(300px, 55vmin, 520px); }
 #scores { display: flex; gap: 1vmin; }
 .score-box {
   background: #1a1a1a; border: 0.5px solid #333; border-radius: 8px;
   padding: clamp(4px,0.8vmin,10px) clamp(10px,1.8vmin,20px);
   text-align: center; min-width: clamp(60px, 9vmin, 100px);
+  transition: background 0.6s ease, border-color 0.6s ease;
 }
-.score-label { font-size: clamp(9px, 1.2vmin, 13px); color: #888; text-transform: uppercase; letter-spacing: 0.08em; }
-.score-val { font-size: clamp(14px, 2.2vmin, 22px); font-weight: 500; color: #fff; }
+.score-label { font-size: clamp(9px, 1.2vmin, 13px); color: #888; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.6s ease; }
+.score-val { font-size: clamp(14px, 2.2vmin, 22px); font-weight: 500; color: #fff; transition: color 0.6s ease; }
 #controls { display: flex; gap: 1vmin; width: 100%; max-width: clamp(300px, 55vmin, 520px); justify-content: flex-end; }
 button {
   cursor: pointer; padding: clamp(4px,0.7vmin,8px) clamp(10px,1.6vmin,18px);
   border: 0.5px solid #444; border-radius: 8px; background: transparent;
-  color: #ccc; font-size: clamp(11px, 1.5vmin, 16px); font-family: var(--font-sans);
+  color: #ccc; font-size: clamp(11px, 1.5vmin, 16px); font-family: inherit;
+  transition: color 0.6s ease, border-color 0.6s ease;
 }
-button:hover { background: #1a1a1a; }
+button:hover { background: rgba(128,128,128,0.15); }
 button:active { transform: scale(0.97); }
 #board-wrap {
   background: #b5a89a; border-radius: clamp(6px,1.2vmin,14px);
@@ -68,9 +78,50 @@ button:active { transform: scale(0.97); }
 #overlay.show { display: flex; }
 #overlay p { font-size: clamp(16px,2.8vmin,28px); font-weight: 500; color: #776e65; }
 #overlay button { font-size: clamp(12px,1.8vmin,18px); padding: clamp(6px,1vmin,12px) clamp(14px,2.4vmin,26px); color: #333; border-color: #999; }
-#hint { font-size: clamp(10px,1.3vmin,14px); color: #555; }
-#author { font-size: clamp(10px,1.3vmin,14px); color: #444; }
+#hint { font-size: clamp(10px,1.3vmin,14px); color: #555; transition: color 0.6s ease; }
+#author { font-size: clamp(10px,1.3vmin,14px); color: #444; transition: color 0.6s ease; }
+
+/* light mode */
+#app.light { background: #fff; }
+#app.light h1 { color: #000; }
+#app.light .score-box { background: #f0f0f0; border-color: #ddd; }
+#app.light .score-label { color: #999; }
+#app.light .score-val { color: #000; }
+#app.light #controls button { color: #333; border-color: #bbb; }
+#app.light #hint { color: #aaa; }
+#app.light #author { color: #bbb; }
+#app.light .dpad-btn { background: #e0e0e0; border-color: #bbb; color: #333; }
+#app.light .dpad-btn:hover { background: #d0d0d0; }
+
+/* D-pad */
+#dpad {
+  position: fixed;
+  right: clamp(12px, 3vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  width: clamp(100px, 14vmin, 160px);
+  height: clamp(100px, 14vmin, 160px);
+  z-index: 100;
+}
+.dpad-btn {
+  display: flex; align-items: center; justify-content: center;
+  background: #222; border: 0.5px solid #444; border-radius: 10px;
+  color: #ddd; font-size: clamp(16px, 2.5vmin, 28px);
+  cursor: pointer; user-select: none;
+  transition: background 0.15s, color 0.6s ease, border-color 0.6s ease;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+}
+.dpad-btn:hover { background: #333; }
+.dpad-btn:active { background: #555; transform: scale(0.88); }
+.dpad-empty { background: transparent; }
 </style>
+</head>
+<body>
 <div id="app">
   <div id="header">
     <h1>2048</h1>
@@ -80,8 +131,8 @@ button:active { transform: scale(0.97); }
     </div>
   </div>
   <div id="controls">
-    <button id="undo-btn"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> 悔棋</button>
-    <button id="new-btn"><i class="ti ti-refresh" aria-hidden="true"></i> 新游戏</button>
+    <button id="undo-btn">悔棋</button>
+    <button id="new-btn">新游戏</button>
   </div>
   <div id="board-wrap">
     <div id="board"></div>
@@ -90,12 +141,34 @@ button:active { transform: scale(0.97); }
       <button id="overlay-btn">再来一局</button>
     </div>
   </div>
-  <div id="hint">← → ↑ ↓ 方向键 / WASD 移动方块</div>
+  <div id="hint">← → ↑ ↓ / WASD 移动方块</div>
   <div id="author">by Milo Jace</div>
 </div>
+
+<div id="dpad">
+  <div class="dpad-empty"></div>
+  <button class="dpad-btn" id="btn-up">▲</button>
+  <div class="dpad-empty"></div>
+  <button class="dpad-btn" id="btn-left">◀</button>
+  <div class="dpad-empty"></div>
+  <button class="dpad-btn" id="btn-right">▶</button>
+  <div class="dpad-empty"></div>
+  <button class="dpad-btn" id="btn-down">▼</button>
+  <div class="dpad-empty"></div>
+</div>
+
 <script>
 const N = 4;
-let grid, score, best, prevState, won;
+let grid, score, best, prevState, won, isLight = false;
+const app = document.getElementById('app');
+
+app.addEventListener('click', e => {
+  if (e.target.tagName.toLowerCase() === 'button') return;
+  isLight = !isLight;
+  app.classList.toggle('light', isLight);
+  document.documentElement.style.background = isLight ? '#fff' : '#000';
+  document.body.style.background = isLight ? '#fff' : '#000';
+});
 
 function init() {
   try { best = parseInt(localStorage.getItem('2048best') || '0'); } catch(e){ best=0; }
@@ -124,8 +197,7 @@ function saveState() { prevState = { grid: grid.map(r=>[...r]), score }; }
 function undo() {
   if(!prevState) return;
   grid = prevState.grid.map(r=>[...r]);
-  score = prevState.score;
-  prevState = null;
+  score = prevState.score; prevState = null;
   render(); updateScore();
 }
 
@@ -218,22 +290,31 @@ function updateScore() {
 function showOverlay(){ document.getElementById('overlay').classList.add('show'); }
 function hideOverlay(){ document.getElementById('overlay').classList.remove('show'); }
 
-document.getElementById('new-btn').addEventListener('click',newGame);
-document.getElementById('undo-btn').addEventListener('click',undo);
-document.getElementById('overlay-btn').addEventListener('click',newGame);
+document.getElementById('new-btn').addEventListener('click', e=>{e.stopPropagation();newGame();});
+document.getElementById('undo-btn').addEventListener('click', e=>{e.stopPropagation();undo();});
+document.getElementById('overlay-btn').addEventListener('click', e=>{e.stopPropagation();newGame();});
+
+const dpadMap = {'btn-up':'up','btn-down':'down','btn-left':'left','btn-right':'right'};
+Object.entries(dpadMap).forEach(([id,dir])=>{
+  const btn=document.getElementById(id);
+  btn.addEventListener('click', e=>{e.stopPropagation();move(dir);});
+  btn.addEventListener('touchend', e=>{e.preventDefault();e.stopPropagation();move(dir);},{passive:false});
+});
 
 const keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',
   a:'left',d:'right',w:'up',s:'down',A:'left',D:'right',W:'up',S:'down'};
-document.addEventListener('keydown',e=>{ const d=keyMap[e.key]; if(d){e.preventDefault();move(d);} });
+document.addEventListener('keydown',e=>{const d=keyMap[e.key];if(d){e.preventDefault();move(d);}});
 
 let tx,ty;
 const bw=document.getElementById('board-wrap');
-bw.addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+bw.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
 bw.addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
-  if(Math.abs(dx)<10&&Math.abs(dy)<10) return;
-  if(Math.abs(dx)>Math.abs(dy)) move(dx>0?'right':'left'); else move(dy>0?'down':'up');
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+  if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up');
 },{passive:true});
 
 init();
 </script>
+</body>
+</html>
